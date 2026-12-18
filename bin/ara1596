@@ -1,0 +1,6 @@
+#!/bin/sh
+set -e
+cd "$(dirname "$0")/.."
+export PATH="$HOME/go-toolchain/bin:$PATH"
+if [ ! -x bin/.ara1596-bin ] || [ main.go -nt bin/.ara1596-bin ]; then go build -o bin/.ara1596-bin .; fi
+exec bin/.ara1596-bin "$@"
